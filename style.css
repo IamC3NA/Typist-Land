@@ -1,0 +1,2985 @@
+@import url('https://fonts.googleapis.com/css2?family=Borna&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lalezar&display=swap');
+
+/* Reset و تنظیمات پایه */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Light Theme Colors - Modern & Energetic */
+    --primary-color: #6a00ff; /* بنفش عمیق و پرانرژی */
+    --secondary-color: #00bcd4; /* آبی فیروزه‌ای روشن و جذاب */
+    --accent-color: #ff5722; /* رنگ تأکید (نارنجی) */
+    --dark-color: #212121; /* خاکستری بسیار تیره برای متن‌های اصلی و هدر/فوتر */
+    --light-color: #f0f4f8; /* پس‌زمینه عمومی (آبی یخی ملایم) */
+    --text-color: #37474f; /* متن اصلی (خاکستری-آبی تیره) */
+    --text-light: #78909c; /* متن فرعی و توضیحات */
+    --success-color: #4CAF50; /* سبز زنده */
+    --warning-color: #FF5252; /* قرمز هشدار دهنده */
+    --border-color: #cfd8dc; /* حاشیه ملایم و کمی آبی */
+    --form-bg: #ffffff; /* پس‌زمینه فرم و کادرها */
+    --header-bg: #ffffff; /* پس‌زمینه هدر */
+    --footer-bg: #212121; /* پس‌زمینه فوتر - همخوان با dark-color */
+    --box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06); /* سایه نرم‌تر و کوچک‌تر */
+    --hover-effect: translateY(-3px); /* حرکت کمتر در هاور */
+    --transition-speed: 0.3s ease-in-out; /* سرعت گذار بیشتر */
+    --alert-success-bg: #e8f5e9;
+    --alert-success-color: #2e7d32;
+    --alert-error-bg: #ffebee;
+    --alert-error-color: #d32f2f;
+    --primary-color-rgb: 106, 0, 255; /* RGB for #6a00ff */
+    --secondary-color-rgb: 0, 188, 212; /* RGB for #00bcd4 */
+}
+
+/* Dark Theme Colors - Sleek & Professional */
+body.dark-theme {
+    --primary-color: #00bcd4;
+    --secondary-color: #6a00ff;
+    --accent-color: #ff5722;
+    --dark-color: #eceff1;
+    --light-color: #1a1a1a;
+    --text-color: #e0e0e0;
+    --text-light: #b0b0b0;
+    --success-color: #81c784;
+    --warning-color: #ef9a9a;
+    --border-color: #424242;
+    --form-bg: #2c2c2c;
+    --header-bg: #2c2c2c;
+    --footer-bg: #111111;
+    --box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5); /* سایه پررنگ‌تر در دارک مود */
+    --primary-color-rgb: 0, 188, 212;
+    --secondary-color-rgb: 106, 0, 255;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    direction: rtl;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-color);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.container {
+    max-width: 1250px; /* بازگشت به عرضی مناسب برای 3 ستون */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Theme Switcher */
+.theme-switch-wrapper {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    cursor: pointer;
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    transition: color var(--transition-speed), background-color var(--transition-speed), box-shadow var(--transition-speed);
+    background-color: var(--form-bg);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--box-shadow);
+    border: 1px solid var(--border-color);
+}
+
+.theme-toggle-button:hover {
+    color: var(--secondary-color);
+    transform: rotate(8deg);
+}
+
+/* Header & Navigation */
+header {
+    background-color: var(--header-bg);
+    color: var(--text-color);
+    padding: 20px 0;
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    transition: background-color var(--transition-speed), color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+header h1 {
+    font-family: 'Borna', sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+    letter-spacing: 0.8px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.03);
+}
+
+header .contact-note {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    max-width: 750px;
+    margin: 0 auto;
+    font-weight: 500;
+}
+
+.back-button {
+  position: fixed;
+  top: 25px;
+  right: 20px;
+  z-index: 1000;
+  background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+  color: white;
+  padding: 10px 18px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all var(--transition-speed);
+  box-shadow: var(--box-shadow);
+  text-transform: capitalize;
+  letter-spacing: 0.1px;
+}
+
+.back-button:hover {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    transform: translateY(-2px) scale(1.01);
+}
+
+/* Hero Section */
+.hero {
+    background-image: linear-gradient(135deg, #7b1fa2 0%, #00acc1 100%); /* Slightly adjusted primary/secondary for vibrancy */
+    background-size: cover; /* یا 200% 200% اگر انیمیشن گرادیان می‌خواهید */
+    background-position: center;
+    color: #fff;
+    text-align: center;
+    padding: 100px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden; /* این خط بسیار مهم است برای اینکه محتوا از گوشه‌های منحنی بیرون نزند */
+    flex-direction: column;
+
+    /* فقط این دو خط جدید برای منحنی کردن گوشه‌های پایین */
+    border-bottom-left-radius: 70px; /* مقدار انحنای گوشه پایین چپ */
+    border-bottom-right-radius: 70px; /* مقدار انحنای گوشه پایین راست */
+    /* می‌توانید مقدار 70px را به دلخواه خود تغییر دهید (مثلاً 50px برای انحنای کمتر یا 100px برای انحنای بیشتر) */
+
+}
+
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero::before, .hero::after {
+     content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.12); /* Slightly more opaque for better visibility */
+    border-radius: 50%;
+    filter: blur(10px); /* Slightly more blur */
+    opacity: 0.6; /* Increased opacity */
+    animation: flow 20s infinite ease-in-out; /* Slower animation for a smoother feel */
+}
+
+.hero::before {
+    top: -80px; /* Larger starting position */
+    left: -80px; /* Larger starting position */
+    width: 250px; /* Larger size */
+    height: 250px; /* Larger size */
+    animation-delay: 0s;
+}
+
+.hero::after {
+     bottom: -100px; /* Larger starting position */
+    right: -100px; /* Larger starting position */
+    width: 300px; /* Larger size */
+    height: 300px; /* Larger size */
+    animation-delay: 4s; /* Adjusted delay */
+}
+
+.hero-tagline {
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 2.5rem; /* کمی بزرگتر برای تأکید بیشتر */
+    color: #ffffff; /* سفید برای بهترین کنتراست */
+    margin-top: 20px;
+    font-weight: 800; /* پررنگ‌تر */
+    line-height: 1.4;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4); /* سایه متن قوی‌تر و واضح‌تر */
+    letter-spacing: 1.5px; /* کمی فاصله بین حروف */
+    transition: all 0.3s ease-in-out; /* برای هرگونه انیمیشن هاور احتمالی */
+}
+
+.hero-tagline:hover {
+    transform: scale(1.02);
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* برای تم دارک هم این استایل رو اضافه کنید تا رنگش مناسب بشه */
+body.dark-theme .hero-tagline {
+    color: #ffffff;
+}
+
+.hero-sub-tagline {
+   font-family: 'Vazirmatn', sans-serif;
+    font-size: 1.2rem; /* کمی بزرگتر */
+    color: #e0e0e0; /* خاکستری بسیار روشن */
+    margin-top: 15px; /* کمی بیشتر فاصله */
+    margin-bottom: 40px; /* فاصله بیشتر تا دکمه یا المان بعدی */
+    font-weight: 500; /* کمی پررنگ‌تر */
+    line-height: 1.6;
+    max-width: 700px; /* پهنای بیشتر برای متن توضیحات */
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3); /* سایه ملایم برای خوانایی بهتر */
+}
+
+body.dark-theme .hero-sub-tagline {
+    color: #ffffff;
+}
+
+@keyframes flow {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.5; }
+    25% { transform: scale(1.02) translate(10px, -10px); opacity: 0.6; }
+    50% { transform: scale(1.04) translate(0, 0); opacity: 0.5; }
+    75% { transform: scale(1.02) translate(-10px, 10px); opacity: 0.6; }
+    100% { transform: scale(1) translate(0, 0); opacity: 0.5; }
+}
+
+.hero-content {
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    margin-top: -40px; /* یا حتی -20px اگر می‌خوای نزدیک‌تر باشه */
+}
+
+
+.title-container {
+    margin-bottom: 30px;
+}
+
+.curved-title-box {
+    
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color)) !important;
+    border-radius: 50px !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2) !important;
+    transition: background 0.3s ease, box-shadow 0.3s ease !important;
+
+    display: inline-flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 30px 60px !important;           
+}
+
+body.dark-theme .curved-title-box {
+      background: linear-gradient(45deg, var(--dark-secondary-color), var(--dark-primary-color));
+}
+
+.curved-title-box .site-title {
+    margin-bottom: 5px;
+    font-size: 2.3rem; /* این مقدار را بر اساس "فایل 2" تنظیم کنید. */
+    line-height: 1.1; /* فاصله خطوط را تنظیم کنید */
+    font-family: 'Lalezar', cursive; /* فونت Lalezar معمولاً در فایل 2 برای تیتر اصلی استفاده می‌شود */
+    font-weight: normal; /* فونت لاله زار وزن خاصی ندارد */
+}
+
+.curved-title-box .site-subtitle {
+    margin-bottom: 0;
+    font-size: 1.1rem; /* این مقدار را بر اساس "فایل 2" تنظیم کنید. */
+    line-height: 1.2;
+    font-family: 'Vazirmatn', sans-serif; /* فونت Vazirmatn معمولاً برای متن فارسی */
+    font-weight: 500; /* وزن مناسب برای خوانایی */
+}
+
+.curved-title-box {
+    padding: 30px 60px !important;
+    /* ... بقیه استایل‌ها ... */
+}
+
+.site-title {
+  font-family: 'Lalezar', cursive !important;
+    font-size: 4.5rem !important; /* بزرگتر کردن عنوان اصلی */
+    margin-bottom: 30px !important; /* کاهش فاصله برای نزدیک‌تر شدن به تگ‌لاین */
+    letter-spacing: 5px !important; /* فاصله بیشتر بین حروف */
+    font-weight: normal !important;
+    color: #ffffff !important;
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5); /* سایه قوی‌تر */
+}
+
+.site-subtitle {
+   font-family: 'Vazirmatn', sans-serif !important;
+    font-size: 1.6rem !important; /* بزرگتر کردن زیرعنوان */
+    opacity: 0.95 !important; /* کمی شفافیت کمتر */
+    font-weight: 400 !important; /* کمی پررنگ‌تر */
+    margin-bottom: 20px !important; /* فاصله از تایتل */
+    color: #ffffff !important;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3); /* سایه ملایم */
+}
+
+.hero-cta-button { /* فرض می‌کنیم کلاسی به نام hero-cta-button برای دکمه دارید */
+    background-color: var(--accent-color); /* استفاده از رنگ تأکید شما */
+    color: #fff;
+    padding: 15px 35px;
+    border-radius: 50px; /* لبه‌های گردتر */
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* سایه برای برجستگی */
+}
+
+.hero-cta-button:hover {
+    background-color: #e64a19; /* کمی تیره‌تر شدن در هاور */
+    transform: translateY(-3px); /* کمی بالا رفتن در هاور */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hero .subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    opacity: 0.85;
+    font-weight: 400;
+}
+
+.cta-buttons .btn {
+    display: inline-block;
+    padding: 14px 30px;
+    margin: 0 12px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    box-shadow: var(--box-shadow);
+    text-transform: capitalize;
+    letter-spacing: 0.3px;
+}
+
+.primary-btn {
+    background-color: #ffffff;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 4px 12px rgba(var(--primary-color-rgb), 0.15);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+.primary-btn:hover {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    transform: var(--hover-effect);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+
+.secondary-btn {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+.secondary-btn:hover {
+    background-color: white;
+    color: var(--secondary-color);
+    transform: var(--hover-effect);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* General Section Styling */
+section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+section h2 {
+    font-family: 'Borna', sans-serif;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 50px;
+    position: relative;
+    letter-spacing: 1.2px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.03);
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+    border-radius: 2px;
+}
+
+/* Features Section (چرا تایپیست لند؟) - 3 کادر در هر ردیف */
+.features-section {
+    background-color: var(--light-color);
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.feature-item {
+    flex: 1;
+    min-width: 280px; /* این اندازه برای 3 کادر در هر ردیف مناسب است و ثابت می ماند */
+    max-width: calc(33.33% - 14px); /* (100% - 2 * gap) / 3 برای سه ستون */
+    background-color: var(--form-bg);
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: var(--box-shadow);
+    transition: all var(--transition-speed);
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.feature-item i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.06);
+}
+
+.feature-item h3 {
+    font-family: 'Borna', sans-serif;
+    font-size: 1.5rem;
+    color: var(--dark-color);
+    margin-bottom: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+}
+
+.feature-item p {
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+body.dark-theme .feature-item {
+    background-color: var(--form-bg);
+    border-color: var(--border-color);
+}
+
+.feature-item:hover {
+    transform: var(--hover-effect);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.feature-item:hover i,
+.feature-item:hover h3,
+.feature-item:hover p {
+    color: white;
+}
+
+/* Services Section (خدمات ما) - 3 کادر بزرگتر در هر ردیف */
+.services-section {
+  background-color: var(--light-color);
+}
+
+body.dark-theme .services-section {
+    background-color: var(--light-color);
+}
+
+.service-grid {
+    display: grid;
+    /* تنظیم برای 3 ستون مساوی و بزرگتر در دسکتاپ */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* minmax بزرگتر برای آیتم‌ها */
+    gap: 25px; /* فاصله بین آیتم‌ها */
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.service-item {
+    background-color: var(--form-bg);
+    padding: 40px 20px;
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+    transition: all var(--transition-speed);
+    border: 1px solid var(--border-color);
+}
+
+.service-item i {
+    font-size: 3.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.06);
+}
+
+.service-item h3 {
+    font-family: 'Borna', sans-serif;
+    font-size: 1.7rem;
+    color: var(--dark-color);
+    margin-bottom: 15px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+}
+
+.service-item p {
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+body.dark-theme .service-item {
+    background-color: var(--form-bg);
+    border-color: var(--border-color);
+}
+
+.service-item:hover {
+    transform: var(--hover-effect);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    border-color: var(--primary-color);
+}
+
+/* How It Works Section (روند ثبت سفارش) - 3 کادر در هر ردیف */
+.how-it-works-section {
+    background-color: var(--light-color);
+}
+
+body.dark-theme .how-it-works-section {
+    background-color: var(--light-color);
+}
+
+.steps-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.step-item {
+    flex: 1;
+    min-width: 280px; /* این اندازه برای 3 کادر در هر ردیف مناسب است و ثابت می ماند */
+    max-width: calc(33.33% - 14px); /* (100% - 2 * gap) / 3 برای سه ستون */
+    text-align: center;
+    padding: 30px;
+    position: relative;
+    background-color: var(--form-bg);
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+    transition: all var(--transition-speed);
+    border: 1px solid var(--border-color);
+}
+
+body.dark-theme .step-item {
+    background-color: var(--form-bg);
+    border-color: var(--border-color);
+}
+
+.step-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-color);
+}
+
+.step-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: all var(--transition-speed);
+}
+
+.step-item:hover .step-icon {
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    transform: rotate(2deg) scale(1.01);
+}
+
+.step-number {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+.step-item h3 {
+    font-family: 'Borna', sans-serif;
+    font-size: 1.5rem;
+    color: var(--dark-color);
+    margin-bottom: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+}
+
+.step-item p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Arrow between steps - Completely removed */
+.steps-grid .step-item:not(:last-child)::after {
+    display: none;
+}
+
+
+/* Order and Contact Form Sections */
+.order-section, .contact-section {
+    background-color: var(--light-color);
+    padding-top: 50px;
+}
+
+body.dark-theme .order-section, body.dark-theme .contact-section {
+    background-color: var(--light-color);
+}
+
+.order-note, .contact-note {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    margin-top: -30px;
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 500;
+}
+
+.order-form-container, .contact-content {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.order-form-wrapper, .contact-form-wrapper {
+    background-color: var(--form-bg);
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+    flex: 2;
+    min-width: 300px;
+    max-width: 650px;
+    border: 1px solid var(--border-color);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.order-form-wrapper h2, .contact-form-wrapper h2 {
+    font-family: 'Borna', sans-serif;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-size: 2rem;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--dark-color);
+    font-size: 1rem;
+}
+
+body.dark-theme .form-group label {
+    color: var(--text-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 1rem;
+    color: var(--text-color);
+    background-color: var(--light-color);
+    transition: border-color var(--transition-speed), background-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+body.dark-theme .form-group input,
+body.dark-theme .form-group select,
+body.dark-theme .form-group textarea {
+    background-color: #383838;
+    color: var(--text-color);
+    border-color: #555;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(var(--primary-color-rgb), 0.2);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.submit-button {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    width: 100%;
+    margin-top: 20px;
+    box-shadow: var(--box-shadow);
+    text-transform: capitalize;
+    letter-spacing: 0.3px;
+}
+
+.submit-button i {
+    margin-left: 10px;
+    font-size: 1.2rem;
+}
+
+.submit-button:hover {
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    transform: var(--hover-effect) scale(1.01);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Form Sidebar */
+.form-sidebar {
+    background-color: var(--form-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+    flex: 1;
+    min-width: 250px;
+    max-width: 400px;
+    border: 1px solid var(--border-color);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+body.dark-theme .form-sidebar {
+    background-color: var(--form-bg);
+    border-color: var(--border-color);
+}
+
+.form-sidebar h3 {
+    font-family: 'Borna', sans-serif;
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    text-align: center;
+    letter-spacing: 0.3px;
+}
+
+.form-sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.form-sidebar ul li {
+    margin-bottom: 15px;
+    font-size: 1rem;
+    color: var(--text-color);
+    display: flex;
+    align-items: flex-start;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.form-sidebar ul li i {
+    color: var(--success-color);
+    margin-left: 10px;
+    font-size: 1.2rem;
+    margin-top: 1px;
+}
+
+
+/* Contact Info */
+.contact-info {
+    background-color: var(--form-bg);
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+    border: 1px solid var(--border-color);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed), box-shadow var(--transition-speed);
+    text-align: right;
+}
+
+body.dark-theme .contact-info {
+    background-color: var(--form-bg);
+    border-color: var(--border-color);
+}
+
+.contact-info h2 {
+    font-family: 'Borna', sans-serif;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-size: 2rem;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.contact-info p {
+    color: var(--text-light);
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.contact-info ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+.contact-info ul li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    color: var(--dark-color);
+    font-weight: 500;
+}
+
+body.dark-theme .contact-info ul li {
+    color: var(--text-color);
+}
+
+.contact-info ul li i {
+    color: var(--secondary-color);
+    margin-left: 15px;
+    font-size: 1.5rem;
+    width: 30px;
+    text-align: center;
+}
+
+.contact-info ul li a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+.contact-info ul li a:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+.contact-info .working-hours, .contact-info .note {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    text-align: center;
+}
+
+/* Footer */
+footer {
+    background-color: var(--footer-bg);
+    color: white;
+    padding: 40px 0;
+    text-align: center;
+    box-shadow: 0 -3px 12px rgba(0,0,0,0.1);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.footer-logo h3 {
+    font-family: 'Lalezar', cursive;
+    font-size: 2rem;
+    margin-bottom: 6px;
+    letter-spacing: 0.8px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.03);
+}
+
+.footer-logo p {
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1.1rem;
+    transition: color var(--transition-speed);
+    font-weight: 500;
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+    transform: translateY(-1px);
+}
+
+.footer-links a i {
+    margin-left: 8px;
+    font-size: 1.1rem;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.copyright p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* File Upload Styles */
+.drop-zone {
+    border: 2px dashed var(--border-color);
+    border-radius: 10px;
+    padding: 35px 20px;
+    text-align: center;
+    cursor: pointer;
+    background-color: var(--form-bg);
+    transition: all var(--transition-speed);
+    box-shadow: var(--box-shadow);
+}
+
+body.dark-theme .drop-zone {
+    background-color: #383838;
+    border-color: #555;
+}
+
+.drop-zone.hover {
+    border-color: var(--primary-color);
+    background-color: rgba(var(--primary-color-rgb), 0.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.drop-zone p {
+    margin-bottom: 18px;
+    color: var(--text-light);
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.drop-zone .btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    margin-top: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+}
+
+.file-list {
+    margin-top: 20px;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 18px;
+}
+
+.file-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--light-color);
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+    color: var(--dark-color);
+    transition: all var(--transition-speed);
+    box-shadow: 0 1px 5px rgba(0,0,0,0.03);
+}
+
+body.dark-theme .file-list-item {
+    background-color: #383838;
+    border-color: #555;
+    color: var(--text-color);
+}
+
+.file-list-item .file-name {
+    flex-grow: 1;
+    text-align: right;
+    margin-right: 15px;
+    word-break: break-all;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.file-list-item .remove-file {
+    background: none;
+    border: none;
+    color: var(--warning-color);
+    cursor: pointer;
+    font-size: 1.3rem;
+    transition: color var(--transition-speed);
+}
+
+.file-list-item .remove-file:hover {
+    color: #c62828;
+    transform: scale(1.03);
+}
+
+/* Alert Messages */
+.alert {
+    padding: 15px;
+    margin: 20px auto;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.05rem;
+    max-width: 600px;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity var(--transition-speed), transform var(--transition-speed);
+    box-shadow: var(--box-shadow);
+    font-weight: 500;
+}
+
+.alert.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.alert.success {
+    background-color: var(--alert-success-bg);
+    color: var(--alert-success-color);
+    border: 1px solid var(--alert-success-color);
+}
+
+.alert.error {
+    background-color: var(--alert-error-bg);
+    color: var(--alert-error-color);
+    border: 1px solid var(--alert-error-color);
+}
+
+
+/* Responsive Design */
+/* Note: The @media queries below are designed to adjust for smaller screens,
+   ensuring good layout even when the main container max-width allows for 3 columns. */
+
+@media (max-width: 1023px) {
+    .order-form-container, .contact-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .order-form-wrapper, .contact-info, .contact-form-wrapper, .form-sidebar {
+        flex: none;
+        width: 100%;
+        max-width: 600px;
+        padding: 30px;
+    }
+
+    .steps-grid, .features {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .step-item, .feature-item {
+        min-width: 80%;
+        max-width: 400px;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 45px;
+    }
+
+    .hero {
+        padding: 70px 15px;
+        min-height: 420px;
+    }
+    .site-title {
+        font-size: 3.5rem;
+    }
+    .site-subtitle {
+        font-size: 1.4rem;
+    }
+    .hero .subtitle {
+        font-size: 1.1rem;
+    }
+    .cta-buttons .btn {
+        padding: 13px 28px;
+        font-size: 1.05rem;
+    }
+
+    /* Services grid adjustment for smaller screens */
+    .service-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Adjust if needed for 2 columns on tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 60px 10px;
+        min-height: 380px;
+    }
+
+    .site-title {
+        font-size: 2.8rem;
+    }
+
+    .site-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .hero .subtitle {
+        font-size: 0.95rem;
+    }
+
+    .cta-buttons .btn {
+        padding: 11px 22px;
+        font-size: 1rem;
+        margin: 0 6px;
+    }
+
+    .features, .service-grid, .steps-grid {
+        flex-direction: column; /* Force single column on very small screens */
+        align-items: center;
+        grid-template-columns: 1fr; /* Ensures a single column layout */
+    }
+
+    .order-form-container, .contact-content {
+        flex-direction: column;
+    }
+
+    .order-form-wrapper, .contact-info, .contact-form-wrapper, .form-sidebar {
+        flex: none;
+        width: 100%;
+        max-width: none;
+        padding: 22px;
+    }
+
+    /* Theme Switcher Responsive */
+    .theme-switch-wrapper {
+        top: 15px;
+        left: 15px;
+        right: auto;
+        font-size: 1.6rem;
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Back Button on Contact Page Responsive */
+    .back-button {
+        top: 18px;
+        right: 15px;
+        padding: 8px 14px;
+        font-size: 0.9rem;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    header .contact-note {
+        font-size: 0.95rem;
+    }
+
+    section h2 {
+        font-size: 2.2rem;
+        margin-bottom: 35px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+    .footer-links {
+        margin-top: 18px;
+    }
+
+    .footer-links a {
+        display: block;
+        margin: 10px 0;
+    }
+
+    .feature-item, .service-item, .step-item {
+        padding: 25px;
+    }
+
+    .feature-item h3, .service-item h3, .step-item h3 {
+        font-size: 1.4rem;
+    }
+
+    .form-group label {
+        font-size: 0.9rem;
+    }
+
+    .submit-button {
+        padding: 12px 22px;
+        font-size: 1rem;
+    }
+
+    .contact-info ul li {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 40px 8px;
+        min-height: 350px;
+    }
+
+    .site-title {
+        font-size: 2.2rem;
+    }
+
+    .site-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .hero .subtitle {
+        font-size: 0.85rem;
+        margin-bottom: 25px;
+    }
+
+    .curved-title-box {
+        padding: 15px 30px;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cta-buttons .btn {
+        width: 95%;
+        margin: 0 auto;
+        font-size: 0.95rem;
+        padding: 10px 18px;
+    }
+
+    section {
+        padding: 50px 0;
+    }
+
+    section h2 {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+
+    .order-form-wrapper, .contact-info, .contact-form-wrapper, .form-sidebar {
+        padding: 18px;
+    }
+
+    .order-form-wrapper h2, .contact-form-wrapper h2, .contact-info h2, .form-sidebar h3 {
+        font-size: 1.6rem;
+    }
+
+    .form-group label, .form-sidebar ul li, .contact-info ul li {
+        font-size: 0.85rem;
+    }
+
+    .submit-button {
+        font-size: 0.95rem;
+        padding: 10px 18px;
+    }
+
+    .drop-zone p {
+        font-size: 0.9rem;
+    }
+
+    .file-list-item {
+        font-size: 0.85rem;
+    }
+
+    .alert {
+        font-size: 0.9rem;
+        margin: 10px auto;
+        padding: 10px;
+    }
+
+    .footer-logo h3 {
+        font-size: 1.8rem;
+    }
+
+    .footer-links a {
+        font-size: 1rem;
+    }
+
+    .theme-switch-wrapper {
+        font-size: 1.4rem;
+        width: 35px;
+        height: 35px;
+        top: 10px;
+        left: 10px;
+    }
+
+    .back-button {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+        top: 12px;
+        right: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .curved-title-box {
+        padding: 20px 40px !important; /* کاهش شدیدتر padding برای موبایل */
+    }
+    .site-title {
+        font-size: 2.8rem !important; /* **اندازه مناسب‌تر برای موبایل (کوچکتر از قبل)** */
+        margin-bottom: 25px !important; /* فاصله برای موبایل */
+    }
+    .site-subtitle {
+        font-size: 1rem !important; /* **اندازه مناسب‌تر برای موبایل (کوچکتر از قبل)** */
+    }
+}
+
+/* واکنشگرا کردن متن برای موبایل */
+@media (max-width: 768px) {
+    .hero-tagline {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-tagline {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-sub-tagline {
+        font-size: 0.95rem;
+        margin-top: 8px; /* کمی کمتر از دسکتاپ */
+        margin-bottom: 25px; /* کمی کمتر از دسکتاپ */
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-sub-tagline {
+        font-size: 0.85rem;
+        margin-top: 5px; /* کمی کمتر از دسکتاپ */
+        margin-bottom: 20px; /* کمی کمتر از دسکتاپ */
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 80px 15px; /* کاهش پدینگ در موبایل */
+    }
+    .site-title {
+        font-size: 3rem !important; /* **اندازه مناسب‌تر برای موبایل** */
+        margin-bottom: 20px !important;
+    }
+    .site-subtitle {
+        font-size: 1.2rem !important; /* **اندازه مناسب‌تر برای موبایل** */
+        margin-bottom: 15px !important;
+    }
+    .hero-tagline {
+        font-size: 1.8rem; /* **اندازه مناسب‌تر برای موبایل** */
+        margin-top: 15px;
+    }
+    .hero-sub-tagline {
+        font-size: 1rem; /* **اندازه مناسب‌تر برای موبایل** */
+        margin-bottom: 30px;
+    }
+    .hero-cta-button {
+        padding: 12px 25px; /* اندازه دکمه در موبایل */
+        font-size: 1rem;
+    }
+}
+
+/* Styles for the cloud upload icon */
+.upload-cloud-icon {
+    font-size: 3.5rem; /* Adjust size as needed */
+    color: var(--primary-color); /* Use your primary color or any other color */
+    margin-bottom: 15px;
+    opacity: 0.7; /* Make it slightly transparent */
+    transition: all 0.3s ease;
+}
+
+.drop-zone:hover .upload-cloud-icon {
+    opacity: 1;
+    transform: translateY(-5px); /* Slightly lift the icon on hover */
+}
+
+/* Add this to your style.css file */
+
+.floating-alert {
+    position: fixed;
+    top: -100px; /* Start off-screen */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    font-size: 1rem;
+    font-weight: 500;
+    color: white;
+    text-align: center;
+    opacity: 0;
+    transition: top 0.5s ease-out, opacity 0.5s ease-out;
+    min-width: 300px;
+    max-width: 90%; /* Ensure it's responsive */
+    direction: rtl; /* For Persian text */
+}
+
+.floating-alert.show {
+    top: 20px; /* Slide down to visible position */
+    opacity: 1;
+}
+
+/* Specific colors for alert types */
+.floating-alert.success {
+    background-color: var(--success-color);
+}
+
+.floating-alert.error {
+    background-color: var(--error-color);
+}
+
+.floating-alert.warning {
+    background-color: var(--accent-color); /* Use accent for warning */
+}
+
+.floating-alert.info {
+    background-color: var(--secondary-color); /* Use secondary for info */
+}
+
+
+/* Styling for the loading button state */
+.submit-button.loading {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.submit-button.loading .fa-spinner {
+    margin-left: 8px; /* Space between spinner and text */
+}
+@import url('https://fonts.googleapis.com/css2?family=Borna&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lalezar&display=swap');
+
+/* Reset و تنظیمات پایه */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #6a00ff;
+    --secondary-color: #00bcd4;
+    --accent-color: #ff5722;
+    --dark-color: #212121;
+    --light-color: #f0f4f8;
+    --text-color: #37474f;
+    --text-light: #78909c;
+    --success-color: #4CAF50;
+    --warning-color: #FF5252;
+    --border-color: #cfd8dc;
+    --form-bg: #ffffff;
+    --header-bg: #ffffff;
+    --footer-bg: #212121;
+    --box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    --hover-effect: translateY(-3px);
+    --transition-speed: 0.3s ease-in-out;
+    --alert-success-bg: #e8f5e9;
+    --alert-success-color: #2e7d32;
+    --alert-error-bg: #ffebee;
+    --alert-error-color: #d32f2f;
+    --primary-color-rgb: 106, 0, 255;
+    --secondary-color-rgb: 0, 188, 212;
+}
+
+/* ادامه استایل‌های اصلی شما اینجاست... */
+
+/* بهینه‌سازی ویژه موبایل (اندروید) */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 10px;
+  }
+  .site-title {
+    font-size: 2.2rem !important;
+    margin-bottom: 15px !important;
+  }
+  .site-subtitle {
+    font-size: 0.95rem !important;
+    margin-bottom: 15px !important;
+  }
+  .hero-tagline {
+    font-size: 1.5rem;
+    margin-top: 10px;
+  }
+  .hero-sub-tagline {
+    font-size: 0.9rem;
+    margin-top: 5px;
+    margin-bottom: 20px;
+  }
+  .hero-cta-button {
+    font-size: 0.95rem;
+    padding: 10px 20px;
+  }
+  .features, .steps-grid, .service-grid {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .feature-item, .step-item, .service-item {
+    padding: 20px;
+    width: 95%;
+    max-width: 400px;
+    margin-bottom: 20px;
+  }
+  .feature-item h3, .step-item h3, .service-item h3 {
+    font-size: 1.2rem;
+  }
+  section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+  }
+  .order-form-wrapper, .contact-form-wrapper, .form-sidebar, .contact-info {
+    padding: 20px;
+    width: 100%;
+  }
+  .form-group label {
+    font-size: 0.85rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 0.95rem;
+    padding: 10px;
+  }
+  .submit-button {
+    font-size: 0.95rem;
+    padding: 10px 20px;
+  }
+  .footer-logo h3 {
+    font-size: 1.4rem;
+  }
+  .footer-links a {
+    font-size: 1rem;
+    display: block;
+    margin: 8px 0;
+  }
+  .theme-switch-wrapper {
+    font-size: 1.4rem;
+    width: 35px;
+    height: 35px;
+    top: 10px;
+    left: 10px;
+  }
+  .back-button {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+    top: 12px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-title {
+    font-size: 1.8rem !important;
+  }
+  .hero-tagline {
+    font-size: 1.2rem;
+  }
+  .hero-sub-tagline {
+    font-size: 0.8rem;
+  }
+  .hero-cta-button {
+    font-size: 0.9rem;
+    padding: 9px 18px;
+  }
+  .feature-item, .step-item, .service-item {
+    padding: 16px;
+  }
+  .form-group label {
+    font-size: 0.8rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 0.9rem;
+  }
+  .submit-button {
+    font-size: 0.9rem;
+    padding: 10px 16px;
+  }
+  .footer-logo h3 {
+    font-size: 1.2rem;
+  }
+}
+@media (max-width: 768px) {
+  .hero-content {
+    margin-top: -40px !important; /* کاهش ارتفاع منفی در موبایل */
+  }
+}
+
+section h2 {
+    font-family: 'Borna', sans-serif;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 80px;
+    position: relative;
+    letter-spacing: 1.2px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.03);
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+    border-radius: 2px;
+}
+
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  padding: 120px 20px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #d1c4e9, #b2ebf2);
+  overflow: hidden;
+  transition: background 0.4s ease;
+}
+
+body.dark-theme .hero-section {
+  background: linear-gradient(135deg, #1c1f2b, #13151f);
+}
+
+.hero-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  transform: scaleY(-1);
+  z-index: 0;
+  color: var(--primary-color);
+  opacity: 0.1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero-card {
+  background: linear-gradient(135deg, #e3d7ffcc, #c5f4f8cc); /* گرادیان نرم بنفش تا آبی روشن، شفاف */
+  color: var(--text-color);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 30px;
+  padding: 50px 60px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.4s ease;
+}
+.hero-card h1,
+.hero-card p,
+.hero-card .hero-tagline,
+.hero-card .hero-sub-tagline {
+  color: #212121; /* رنگ تیره واضح */
+  text-shadow: none;
+}
+
+
+body.dark-theme .hero-card {
+  background: radial-gradient(circle at top left, rgba(60, 60, 90, 0.5), rgba(20, 20, 30, 0.6));
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  color: #fff;
+}
+
+body.dark-theme .hero-card .site-title,
+body.dark-theme .hero-card .site-subtitle {
+  color: #ffffff !important;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5) !important;
+}
+
+
+.hero-card h1.site-title {
+  font-size: 4rem;
+  font-family: 'Lalezar', cursive;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.hero-card p.site-subtitle {
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--text-color);
+  margin-bottom: 30px;
+}
+
+body.dark-theme .hero-card h1.site-title,
+body.dark-theme .hero-card p.site-subtitle {
+  color: #fff;
+}
+
+.hero-card .site-title {
+  color: var(--primary-color) !important;
+  text-shadow: none !important;
+}
+
+.hero-card .site-subtitle {
+  color: var(--text-color) !important;
+  text-shadow: none !important;
+}
+
+body.dark-theme .hero-card .site-title {
+  color: var(--primary-color) !important; /* فیروزه‌ای */
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5) !important;
+}
+body.dark-theme .hero-card .site-subtitle {
+  color: #ffffff !important;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-theme .hero-section {
+  background: linear-gradient(135deg, #0d0d1f 0%, #1a1f3a 50%, #11131a 100%);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 60px 10px;
+    min-height: 380px;
+  }
+
+  .site-title {
+    font-size: 2.8rem;
+  }
+
+  .site-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .hero .subtitle {
+    font-size: 0.95rem;
+  }
+
+  .cta-buttons .btn {
+    padding: 11px 22px;
+    font-size: 1rem;
+    margin: 0 6px;
+  }
+
+  /* این بخش برای نمایش 2 ستونه در موبایل‌های اندروید (و تبلت‌های کوچک) تغییر یافته است */
+  .features, .service-grid, .steps-grid {
+    display: grid !important; /* تغییر از flex-direction به grid */
+    grid-template-columns: repeat(2, 1fr) !important; /* نمایش 2 ستون با عرض مساوی */
+    gap: 20px !important; /* فاصله بین آیتم‌ها را ثابت نگه دارید یا تنظیم کنید */
+    align-items: unset !important; /* تنظیم مجدد align-items برای گرید */
+  }
+
+  .feature-item, .service-item, .step-item {
+    padding: 25px; /* حفظ پدینگ یا تنظیم آن */
+    width: auto !important; /* اجازه دهید گرید عرض آیتم را مدیریت کند */
+    max-width: none !important; /* محدودیت حداکثر عرض را بردارید */
+    margin-bottom: 0 !important; /* گرید خودش فواصل عمودی را با gap تنظیم می‌کند */
+  }
+  /* پایان تغییرات بخش نمایش 2 ستونه */
+
+
+  .order-form-container, .contact-content {
+    flex-direction: column;
+  }
+
+  .order-form-wrapper, .contact-info, .contact-form-wrapper, .form-sidebar {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    padding: 22px;
+  }
+
+  /* Theme Switcher Responsive */
+  .theme-switch-wrapper {
+    top: 15px;
+    left: 15px;
+    right: auto;
+    font-size: 1.6rem;
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Back Button on Contact Page Responsive */
+  .back-button {
+    top: 18px;
+    right: 15px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  header .contact-note {
+    font-size: 0.95rem;
+  }
+
+  section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 35px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+  }
+
+  .footer-links {
+    margin-top: 18px;
+  }
+
+  .footer-links a {
+    display: block;
+    margin: 10px 0;
+  }
+
+  .feature-item h3, .service-item h3, .step-item h3 {
+    font-size: 1.4rem;
+  }
+
+  .form-group label {
+    font-size: 0.9rem;
+  }
+
+  .submit-button {
+    padding: 12px 22px;
+    font-size: 1rem;
+  }
+
+  .contact-info ul li {
+    font-size: 1rem;
+  }
+
+  .curved-title-box {
+    padding: 20px 40px !important;
+  }
+  .site-title {
+    font-size: 2.8rem !important;
+    margin-bottom: 25px !important;
+  }
+  .site-subtitle {
+    font-size: 1rem !important;
+  }
+
+  /* واکنشگرا کردن متن برای موبایل */
+  .hero-tagline {
+    font-size: 1.8rem;
+  }
+
+  .hero-sub-tagline {
+    font-size: 0.95rem;
+    margin-top: 8px;
+    margin-bottom: 25px;
+  }
+
+  .hero {
+    padding: 80px 15px;
+  }
+  .site-title {
+    font-size: 3rem !important;
+    margin-bottom: 20px !important;
+  }
+  .site-subtitle {
+    font-size: 1.2rem !important;
+    margin-bottom: 15px !important;
+  }
+  .hero-tagline {
+    font-size: 1.8rem;
+    margin-top: 15px;
+  }
+  .hero-sub-tagline {
+    font-size: 1rem;
+    margin-bottom: 30px;
+  }
+  .hero-cta-button {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+
+  .hero-content {
+    margin-top: -40px !important;
+  }
+}
+
+/* بهینه‌سازی ویژه موبایل (اندروید) - این بخش هم تحت تأثیر قرار می‌گیرد اما تغییرات اصلی بالا اعمال شده‌اند */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 10px;
+  }
+  .site-title {
+    font-size: 2.2rem !important;
+    margin-bottom: 15px !important;
+  }
+  .site-subtitle {
+    font-size: 0.95rem !important;
+    margin-bottom: 15px !important;
+  }
+  .hero-tagline {
+    font-size: 1.5rem;
+    margin-top: 10px;
+  }
+  .hero-sub-tagline {
+    font-size: 0.9rem;
+    margin-top: 5px;
+    margin-bottom: 20px;
+  }
+  .hero-cta-button {
+    font-size: 0.95rem;
+    padding: 10px 20px;
+  }
+  /* این بخش قبلاً فلکس کالم بود و الان نیازی به تغییر ندارد زیرا توسط بلاک 768px بالا کنترل می‌شود */
+  .feature-item, .step-item, .service-item {
+    padding: 20px;
+    /* width: 95%; اینها توسط گرید بالا کنترل می‌شوند */
+    /* max-width: 400px; */
+    margin-bottom: 20px; /* این margin-bottom ممکن است در صورت نیاز به کنترل گپ دستی تنظیم شود */
+  }
+  .feature-item h3, .step-item h3, .service-item h3 {
+    font-size: 1.2rem;
+  }
+  section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+  }
+  .order-form-wrapper, .contact-form-wrapper, .form-sidebar, .contact-info {
+    padding: 20px;
+    width: 100%;
+  }
+  .form-group label {
+    font-size: 0.85rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 0.95rem;
+    padding: 10px;
+  }
+  .submit-button {
+    font-size: 0.95rem;
+    padding: 10px 20px;
+  }
+  .footer-logo h3 {
+    font-size: 1.4rem;
+  }
+  .footer-links a {
+    font-size: 1rem;
+    display: block;
+    margin: 8px 0;
+  }
+  .theme-switch-wrapper {
+    font-size: 1.4rem;
+    width: 35px;
+    height: 35px;
+    top: 10px;
+    left: 10px;
+  }
+  .back-button {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+    top: 12px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-title {
+    font-size: 1.8rem !important;
+  }
+  .hero-tagline {
+    font-size: 1.2rem;
+  }
+  .hero-sub-tagline {
+    font-size: 0.8rem;
+  }
+  .hero-cta-button {
+    font-size: 0.9rem;
+    padding: 9px 18px;
+  }
+  .feature-item, .step-item, .service-item {
+    padding: 16px;
+  }
+  .form-group label {
+    font-size: 0.8rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 0.9rem;
+  }
+  .submit-button {
+    font-size: 0.9rem;
+    padding: 10px 16px;
+  }
+  .footer-logo h3 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .back-button {
+    position: fixed;
+    top: 6px;  /* کمترش کن تا بالاتر بره */
+    right: 10px;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    z-index: 1000;
+  }
+}
+
+
+  .contact-header {
+    text-align: center;
+    padding-top: 60px; /* برای اطمینان از اینکه متن زیر دکمه قرار نمی‌گیرد */
+  }
+
+section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    /* ... */
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+}
+
+body.light-theme .primary-btn {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .primary-btn:hover {
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    transform: var(--hover-effect);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+body.dark-theme .primary-btn {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-theme .primary-btn:hover {
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    transform: var(--hover-effect);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.pricing-hero .pricing-icon {
+  font-size: 3.5rem;
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.pricing-hero .pricing-title {
+  font-size: 2.5rem;
+  font-family: 'Lalezar', cursive;
+  margin-bottom: 15px;
+}
+
+.pricing-hero .pricing-subtitle {
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto 30px;
+  opacity: 0.95;
+}
+
+.pricing-hero .primary-btn {
+  font-size: 1rem;
+  padding: 12px 28px;
+}
+
+
+.pricing-hero .container {
+  animation: fadeInUp 1.2s ease both;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pricing-hero .primary-btn {
+  background: white;
+  color: var(--primary-color);
+  font-weight: bold;
+  border-radius: 40px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.pricing-hero .primary-btn:hover {
+  background: var(--accent-color);
+  color: white;
+  transform: scale(1.05);
+}
+
+.pricing-icon-small {
+  font-size: 2.2rem;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.pricing-section {
+  position: relative;
+  z-index: 2;
+}
+
+.pricing-hero {
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+  margin-bottom: 0px; /* برای چسباندن بدون خط */
+  border-bottom: none;
+}
+
+.pricing-hero {
+  margin-bottom: 0px;
+}
+
+.pricing-section {
+  margin-top: 0;
+  background-color: #ffffff;
+}
+
+.pricing-item {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 35px 25px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.pricing-item:hover {
+  transform: scale(1.03) translateY(-5px);
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+}
+.pricing-item:hover h3,
+.pricing-item:hover p,
+.pricing-item:hover li,
+.pricing-item:hover i {
+  color: white;
+}
+
+.pricing-icon-small {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+.pricing-item:hover .pricing-icon-small {
+  transform: rotate(8deg) scale(1.15);
+}
+
+.section-heading {
+  font-family: 'Lalezar', cursive;
+  font-size: 2.8rem;
+  color: var(--primary-color);
+  margin-bottom: 50px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+body.dark-theme .pricing-item {
+  background: rgba(40, 40, 40, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-color);
+}
+
+body.dark-theme .pricing-item:hover {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-theme .pricing-item:hover h3,
+body.dark-theme .pricing-item:hover p,
+body.dark-theme .pricing-item:hover li,
+body.dark-theme .pricing-item:hover i {
+  color: white;
+}
+
+body.dark-theme .pricing-icon-small {
+  color: var(--primary-color);
+}
+
+body.light-theme .pricing-item {
+  background: linear-gradient(135deg, #ffffff, #f3f9ff);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(6px);
+  color: var(--text-color);
+  transition: all var(--transition-speed);
+}
+
+body.light-theme .pricing-item:hover {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  transform: scale(1.03) translateY(-5px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+body.light-theme .pricing-item:hover h3,
+body.light-theme .pricing-item:hover p,
+body.light-theme .pricing-item:hover li,
+body.light-theme .pricing-item:hover i {
+  color: white;
+}
+.pricing-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pricing-list li {
+  padding-right: 0;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  color: var(--text-color);
+}
+
+.pricing-hero {
+  background-color: #ffffff; /* یا دقیقاً آخرین رنگی که در گرادیان استفاده می‌کنی */
+  background-image: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  background-blend-mode: normal;
+  border-bottom-left-radius: 60px;
+  border-bottom-right-radius: 60px;
+}
+
+.pricing-section {
+  margin-top: 0;
+}
+
+body.dark-theme .pricing-section {
+  background-color: var(--light-color); /* یا مثلاً #121212 */
+}
+
+.hero-section {
+  height: 100vh; /* تمام ارتفاع صفحه */
+  padding: 0 20px; /* حذف فضای بالا و پایین */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #d1c4e9, #b2ebf2);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+  z-index: 2;
+}
+
+/* ====================== Telegram / WhatsApp Alt Method Styles ====================== */
+#altInstructions {
+    background-color: var(--light-color);
+    border: 2px dashed var(--secondary-color);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    animation: fadeIn 0.4s ease-in-out;
+    margin-top: 25px;
+}
+
+#altInstructions p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+#altInstructions ul {
+    padding-right: 20px;
+    margin-bottom: 20px;
+    list-style-type: disc;
+    color: var(--text-color);
+}
+
+#altInstructions a.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    text-decoration: none;
+    margin: 8px;
+    transition: all 0.3s ease-in-out;
+}
+
+#altInstructions .btn.primary-btn {
+    background: linear-gradient(45deg, #25d366, #128c7e); /* واتساپ سبز */
+    color: white;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#altInstructions .btn.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+#altInstructions .btn.secondary-btn {
+    background: linear-gradient(45deg, #0088cc, #005f8c); /* تلگرام آبی */
+    color: white;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#altInstructions .btn.secondary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* برجسته‌تر کردن گزینه تلگرام/واتساپ */
+.form-group input[type="checkbox"]#altMethod {
+  transform: scale(1.25);
+  accent-color: var(--primary-color);
+  cursor: pointer;
+}
+
+#altMethod:focus-visible {
+  outline: 2px solid var(--accent-color);
+}
+
+label[for="altMethod"] {
+  font-weight: 600;
+  color: var(--secondary-color);
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* برجسته کردن گزینه ارسال از طریق تلگرام یا واتساپ */
+.form-group.alt-method {
+    background-color: rgba(var(--secondary-color-rgb), 0.08);
+    border: 2px dashed var(--secondary-color);
+    padding: 18px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.form-group.alt-method input[type="checkbox"] {
+    transform: scale(1.4);
+    accent-color: var(--secondary-color);
+    cursor: pointer;
+}
+
+.form-group.alt-method label {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* استایل گرافیکی برای چک‌باکس روش جایگزین */
+/* --- استایل دایره‌ای زیبا برای چک‌باکس altMethod --- */
+.form-group.alt-method {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  background: rgba(var(--secondary-color-rgb), 0.08);
+  border: 2px dashed var(--secondary-color);
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: var(--box-shadow);
+  transition: all 0.3s ease-in-out;
+  position: relative;
+}
+
+.form-group.alt-method input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--secondary-color);
+  border-radius: 50%;
+  background-color: white;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.form-group.alt-method input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background-color: var(--secondary-color);
+  border-radius: 50%;
+}
+
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-color);
+  border-radius: 50%;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  background-color: white;
+  transition: background-color 0.3s ease;
+}
+
+input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+}
+
+
+/* استایل یکسان برای همه دکمه‌های پیام‌رسان‌ها */
+#altInstructions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    text-decoration: none;
+    margin: 8px;
+    transition: all 0.3s ease-in-out;
+    min-width: 180px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    color: white;
+    border: none;
+}
+
+/* آیکن‌های پیام‌رسان‌ها */
+#altInstructions .btn i,
+#altInstructions .btn img {
+    font-size: 1.5rem;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+/* واتساپ (سبز) */
+#altInstructions .btn.primary-btn {
+    background: linear-gradient(45deg, #25d366, #128c7e);
+}
+
+/* تلگرام (آبی) */
+#altInstructions .btn.secondary-btn {
+    background: linear-gradient(45deg, #0088cc, #005f8c);
+}
+
+/* ایتا (نارنجی) */
+#altInstructions .btn.secondary-btn[href*="eitaa.com"] {
+    background: linear-gradient(45deg, #FF8C00, #FFA500) !important;
+}
+
+/* شاد (سبز تیره) */
+#altInstructions .btn.shad-btn {
+    background: linear-gradient(45deg, #00c853, #009624);
+}
+
+/* هاور استایل برای همه دکمه‌ها */
+#altInstructions .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    opacity: 0.9;
+}
+
+/* استایل خاص برای آیکن ایتا */
+.eitaa-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    margin-left: 8px;
+    filter: brightness(0) invert(1);
+}
+
+/* استایل خاص برای آیکن شاد */
+.shad-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    margin-left: 8px;
+}
+
+/* Keyboard Animation Styles */
+.keyboard-animation {
+    margin: 30px auto;
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+}
+
+.keyboard {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    perspective: 1000px;
+}
+
+.keyboard-base {
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(to right, #555, #333);
+    border-radius: 5px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.key {
+    position: absolute;
+    background: linear-gradient(to bottom, #f8f8f8, #e0e0e0);
+    border-radius: 3px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.1s ease;
+}
+
+.key-1 {
+    width: 40px;
+    height: 40px;
+    top: 30px;
+    left: 20%;
+    animation: pressKey1 2s infinite;
+}
+
+.key-2 {
+    width: 40px;
+    height: 40px;
+    top: 30px;
+    left: 40%;
+    animation: pressKey2 2.2s infinite;
+}
+
+.key-3 {
+    width: 40px;
+    height: 40px;
+    top: 30px;
+    left: 60%;
+    animation: pressKey3 2.4s infinite;
+}
+
+.key-4 {
+    width: 40px;
+    height: 40px;
+    top: 30px;
+    left: 80%;
+    animation: pressKey4 2.6s infinite;
+}
+
+.key-space {
+    width: 120px;
+    height: 20px;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: pressSpace 3s infinite;
+}
+
+.typing-text {
+    margin-top: 20px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 1.2rem;
+    color: white;
+    text-align: center;
+    opacity: 0.9;
+    animation: fadeInOut 3s infinite;
+}
+
+body.dark-theme .typing-text {
+    color: var(--text-color);
+}
+
+/* Key Press Animations */
+@keyframes pressKey1 {
+    0%, 100% { transform: translateY(0); }
+    10%, 30% { transform: translateY(5px); }
+}
+
+@keyframes pressKey2 {
+    0%, 100% { transform: translateY(0); }
+    15%, 35% { transform: translateY(5px); }
+}
+
+@keyframes pressKey3 {
+    0%, 100% { transform: translateY(0); }
+    20%, 40% { transform: translateY(5px); }
+}
+
+@keyframes pressKey4 {
+    0%, 100% { transform: translateY(0); }
+    25%, 45% { transform: translateY(5px); }
+}
+
+@keyframes pressSpace {
+    0%, 100% { transform: translate(-50%, 0); }
+    30%, 50% { transform: translate(-50%, 5px); }
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .keyboard-animation {
+        margin: 20px auto;
+    }
+    
+    .key {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .key-space {
+        width: 80px;
+    }
+    
+    .typing-text {
+        font-size: 1rem;
+    }
+}
+
+a.btn {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+a.primary-btn {
+  background: linear-gradient(135deg, #4CAF50, #388E3C);
+  color: white;
+}
+
+a.primary-btn:hover {
+  background: linear-gradient(135deg, #43A047, #2E7D32);
+  transform: translateY(-2px);
+}
+
+a.secondary-btn {
+  background: linear-gradient(135deg, #2196F3, #1565C0);
+  color: white;
+}
+
+a.secondary-btn:hover {
+  background: linear-gradient(135deg, #1E88E5, #0D47A1);
+  transform: translateY(-2px);
+}
+
+/* استایل‌های جدید برای دکمه‌های فرم */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    justify-content: center;
+}
+
+.form-actions .btn {
+    flex: 1;
+    max-width: 200px;
+}
+
+.back-button {
+    position: static;
+    transform: none;
+    top: auto;
+    right: auto;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    background: var(--light-color);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.back-button:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .form-actions .btn {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .back-button {
+        position: static;
+        transform: none;
+    }
+}
+
+/* استایل جدید برای دکمه ارسال کد تأیید */
+/* استایل جدید برای دکمه ارسال کد تأیید */
+#send-code-btn {
+    display: block;
+    margin: 0 auto;
+    padding: 12px 30px;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    box-shadow: var(--box-shadow);
+    width: 100%; /* اضافه کردن عرض کامل */
+}
+
+/* استایل hover برای دکمه ارسال کد تأیید */
+#send-code-btn:hover {
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* استایل برای دکمه بازگشت */
+.back-button {
+    display: block;
+    margin: 0 auto;
+    padding: 12px 30px;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    box-shadow: var(--box-shadow);
+    text-decoration: none;
+    text-align: center;
+    width: 100%; /* اضافه کردن عرض کامل */
+}
+
+/* استایل hover برای دکمه بازگشت */
+.back-button:hover {
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+/* استایل دکمه بازگشت مشترک برای صفحات contact و pricing */
+.contact-back-button, .pricing-back-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    color: white;
+    padding: 10px 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all var(--transition-speed);
+    box-shadow: var(--box-shadow);
+    text-transform: capitalize;
+    letter-spacing: 0.1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-back-button:hover, .pricing-back-button:hover {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    transform: translateY(-2px) scale(1.01);
+}
+
+/* برای صفحه pricing مخصوصاً */
+.pricing-hero .contact-back-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+}
+/* استایل‌های مخصوص صفحه احراز هویت */
+.auth-wrapper {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: var(--form-bg);
+    border-radius: 15px;
+    box-shadow: var(--box-shadow);
+    border: 1px solid var(--border-color);
+}
+
+.auth-toggle-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.auth-toggle-buttons .btn {
+    flex: 1;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.auth-toggle-buttons .btn.active {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* استایل‌های واکنشگرا برای صفحه auth */
+@media (max-width: 768px) {
+    .auth-wrapper {
+        padding: 20px;
+        margin: 0 15px;
+    }
+    
+    .auth-toggle-buttons {
+        flex-direction: column;
+    }
+}
+
+/* استایل برای دکمه‌های فرم */
+#send-code-btn, #verify-btn, #signup-submit-btn {
+    margin-top: 15px;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 8px;
+}
+
+/* استایل برای حالت فعال دکمه‌های تاگل */
+.btn.active {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+}
+.auth-footer {
+    margin-top: 25px;
+}
+body.dark-theme .auth-subtitle {
+    color: var(--text-light);
+}
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px; /* تغییر در شعاع گوشه */
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg-color); /* استفاده از متغیر رنگ جدید */
+    color: var(--text-color);
+    transition: all 0.3s ease;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 16px;
+    outline: none;
+}
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px; /* تغییر در شعاع گوشه */
+    border: 1px solid var(--border-color);
+    background-color: var(--form-bg); /* استفاده از متغیر رنگ جدید */
+    color: var(--text-color);
+    transition: all 0.3s ease;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 16px;
+    outline: none;
+}

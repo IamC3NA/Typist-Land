@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تماس با ما | سرویس تایپ حرفه‌ای</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Borna&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="theme-switch-wrapper">
+        <i class="fas fa-moon theme-toggle-button"></i>
+    </div>
+
+    <header class="contact-header">
+        <div class="container">
+            <a href="index.html" class="contact-back-button">
+                <i class="fas fa-arrow-right"></i> بازگشت به صفحه اصلی
+            </a>
+            <h1>تماس با ما</h1>
+            <p class="contact-note">توجه: همکاران ما در اسرع وقت به سوالات شما پاسخ خواهند داد. لطفا پس از پر کردن فرم
+                زیر تا پاسخگویی همکاران ما صبور باشید!</p>
+        </div>
+    </header>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>راه‌های ارتباطی</h2>
+                    <p>در صورتی که سوالی دارید یا نیاز به مشاوره قبل از ثبت سفارش دارید، می‌توانید از طریق راه‌های زیر
+                        با ما در ارتباط باشید:</p>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> ایمیل: <a
+                                href="typistland@gmail.com">typistland@gmail.com</a></li>
+                        <li><i class="fab fa-telegram-plane"></i> تلگرام: <a href="https://t.me/typistland_support"
+                                target="_blank">@typistland_bot</a></li>
+                    </ul>
+                    <p class="working-hours">ساعات کاری: شنبه تا چهارشنبه 10:00 الی 22:00 - پنجشنبه 15:00 الی 19:00</p>
+                    <p class="note">پشتیبانی آنلاین از طریق ایمیل و تلگرام ۲۴ ساعته فعال است.</p>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <h2>ارسال پیام</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contact-name">نام کامل:</label>
+                            <input type="text" id="contact-name" name="name" required placeholder="نام و نام خانوادگی">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">ایمیل:</label>
+                            <input type="email" id="email" name="email" required placeholder="example@gmail.com">
+                            <small
+                                style="color: var(--warning-color); font-weight: 500; display: block; margin-top: 6px;">
+                                لطفاً ایمیل خود را با دقت وارد کنید.
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-subject">موضوع:</label>
+                            <input type="text" id="contact-subject" name="subject" required placeholder="موضوع پیام">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">پیام شما:</label>
+                            <textarea id="contact-message" name="message" rows="5" required
+                                placeholder="متن پیام خود را بنویسید..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-button">
+                            <i class="fas fa-paper-plane"></i> ارسال پیام
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="script.js"></script>
+</body>
+
+</html>
